@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English 12: Unit 4 & Unit 5 — Academic Workspace</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-scale: 1;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #090d16;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.1) 0px, transparent 55%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #f1f5f9;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Subtle architectural grid overlay */
+    .bg-grid-pattern {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    }
+
+    /* Dynamic Font Scaling for 3 levels (Chuẩn, To, Siêu to) */
+    .scalable-question {
+      font-size: calc(1.25rem * var(--font-scale));
+      line-height: 1.55;
+    }
+    @media (min-width: 640px) {
+      .scalable-question {
+        font-size: calc(1.55rem * var(--font-scale));
+      }
+    }
+
+    .scalable-option {
+      font-size: calc(1.05rem * var(--font-scale));
+      line-height: 1.45;
+    }
+    @media (min-width: 640px) {
+      .scalable-option {
+        font-size: calc(1.22rem * var(--font-scale));
+      }
+    }
+
+    .scalable-arrange {
+      font-size: calc(1.02rem * var(--font-scale));
+      line-height: 1.6;
+    }
+    @media (min-width: 640px) {
+      .scalable-arrange {
+        font-size: calc(1.18rem * var(--font-scale));
+      }
+    }
+
+    .scalable-explain {
+      font-size: calc(0.98rem * var(--font-scale));
+      line-height: 1.6;
+    }
+
+    /* Sleek Glass Surface Cards */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    /* Tactile Option Cards */
+    .option-card {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1.5px solid rgba(148, 163, 184, 0.18);
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-card:hover:not(:disabled) {
+      background: rgba(30, 41, 59, 0.95);
+      border-color: #34d399;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.16);
+    }
+    .option-card:active:not(:disabled) {
+      transform: translateY(0px);
+    }
+
+    /* Answer Feedback States */
+    .opt-correct {
+      background: rgba(6, 78, 59, 0.72) !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
+    }
+    .opt-wrong {
+      background: rgba(127, 29, 29, 0.72) !important;
+      border-color: #f43f5e !important;
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.25) !important;
+      animation: shake 0.38s ease-in-out;
+    }
+    .opt-dimmed {
+      opacity: 0.4;
+      filter: grayscale(40%);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-7px); }
+      45% { transform: translateX(7px); }
+      68% { transform: translateX(-4px); }
+      88% { transform: translateX(4px); }
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-enter {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pulsePop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .animate-combo {
+      animation: pulsePop 0.42s ease-in-out;
+    }
+
+    /* Crisp Amber Pronunciation Highlight */
+    .pron-u {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+      font-weight: 800;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.14);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    /* Custom Scrollbar for Review List */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern relative selection:bg-emerald-400 selection:text-slate-950">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 min-h-screen flex flex-col">
+
+    <!-- ==================== TOP NAVIGATION BAR ==================== -->
+    <header class="glass-panel flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 rounded-2xl shadow-xl mb-6">
+      <!-- Left: Brand / Home Button -->
+      <button onclick="handleHomeClick()" class="flex items-center gap-3 group focus:outline-none text-left">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-slate-950 font-mono-code font-extrabold text-lg shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition">
+          E12
+        </div>
+        <div>
+          <div class="font-extrabold text-base sm:text-lg leading-tight text-slate-100 tracking-tight flex items-center gap-2">
+            <span>English 12</span>
+            <span class="hidden sm:inline-block text-[11px] font-mono-code uppercase px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              HK1 Review
+            </span>
+          </div>
+          <div class="text-xs font-medium text-slate-400">Unit 4 &amp; Unit 5 Practice</div>
+        </div>
+      </button>
+
+      <!-- Center: Live Score & Combo HUD (Visible during quiz) -->
+      <div id="nav-stats" class="hidden flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-amber-300 font-mono-code font-bold text-xs sm:text-sm">
+          <span>★</span>
+          <span id="nav-score">0</span>
+        </div>
+        <div id="nav-combo-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 font-mono-code font-bold text-xs sm:text-sm">
+          <span>⚡</span>
+          <span id="nav-combo">x1</span>
+        </div>
+      </div>
+
+      <!-- Right: Font Scaler & Sound Toggle -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center bg-slate-900/90 rounded-xl p-1 border border-slate-700/80" title="Điều chỉnh cỡ chữ">
+          <button onclick="stepFontSize(-1)" class="px-2.5 py-1 rounded-lg font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition text-xs sm:text-sm" aria-label="Giảm cỡ chữ">A-</button>
+          <button onclick="cycleFontSize()" id="font-level-label" class="px-2.5 py-1 rounded-lg font-semibold text-emerald-300 bg-slate-800 text-xs min-w-[68px] text-center transition">
+            Chuẩn
+          </button>
+          <button onclick="stepFontSize(1)" class="px-2.5 py-1 rounded-lg font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition text-xs sm:text-sm" aria-label="Tăng cỡ chữ">A+</button>
+        </div>
+
+        <button id="sound-toggle" onclick="toggleSound()" class="px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700/80 transition flex items-center gap-1.5" aria-label="Bật hoặc tắt âm thanh">
+          <span id="sound-icon">🔊</span>
+          <span class="hidden md:inline" id="sound-text">Âm thanh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: HOME / SETUP ==================== -->
+    <main id="screen-home" class="flex-1 flex flex-col justify-center animate-enter">
+      <div class="glass-panel rounded-3xl shadow-2xl p-5 sm:p-9">
+        <!-- Header Block -->
+        <div class="border-b border-slate-800 pb-6 mb-7 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold text-xs mb-3">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Chương trình Tiếng Anh 12 • Tổng Ôn Học Kỳ 1
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+              Ôn Tập <span class="text-emerald-400">Unit 4</span> &amp; <span class="text-sky-400">Unit 5</span>
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base font-medium mt-1">
+              Urbanisation &amp; The World of Work — Ngân hàng <span class="text-slate-200 font-bold">52 câu hỏi</span> có giải thích chi tiết.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs font-mono-code text-slate-400 bg-slate-900/80 px-3.5 py-2 rounded-xl border border-slate-800 self-start md:self-auto">
+            <span>Phím tắt:</span>
+            <kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded border border-slate-700">A-D</kbd>
+            <span>chọn đáp án</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Unit Selection -->
+        <div class="mb-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-slate-800 text-emerald-400 font-mono-code flex items-center justify-center text-xs">1</span>
+            Chọn phạm vi kiến thức
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <button onclick="selectUnit('all')" id="unit-all" class="text-left p-4 sm:p-5 rounded-2xl border-2 border-emerald-500 bg-emerald-950/35 relative transition hover:bg-emerald-950/50">
+              <div class="unit-badge absolute top-3.5 right-3.5 bg-emerald-500 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">Đang chọn</div>
+              <div class="text-xs font-mono-code text-emerald-400 font-bold mb-1">FULL DECK • 52 CÂU</div>
+              <div class="text-lg sm:text-xl font-extrabold text-white">Tất cả nội dung</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1">Tổng hợp toàn bộ Unit 4 &amp; Unit 5</div>
+            </button>
+
+            <button onclick="selectUnit('unit4')" id="unit-unit4" class="text-left p-4 sm:p-5 rounded-2xl border border-slate-800 bg-slate-900/60 hover:border-sky-500/60 relative transition">
+              <div class="text-xs font-mono-code text-sky-400 font-bold mb-1">UNIT 04 • 26 CÂU</div>
+              <div class="text-lg sm:text-xl font-extrabold text-slate-100">Urbanisation</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1">Đô thị hóa, mạo từ, so sánh kép</div>
+            </button>
+
+            <button onclick="selectUnit('unit5')" id="unit-unit5" class="text-left p-4 sm:p-5 rounded-2xl border border-slate-800 bg-slate-900/60 hover:border-indigo-500/60 relative transition">
+              <div class="text-xs font-mono-code text-indigo-400 font-bold mb-1">UNIT 05 • 26 CÂU</div>
+              <div class="text-lg sm:text-xl font-extrabold text-slate-100">The World of Work</div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1">Nghề nghiệp, từ loại, liên từ</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2 & 3: Category & Session Options -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+          <!-- Category Filter -->
+          <div class="bg-slate-900/65 p-4 sm:p-5 rounded-2xl border border-slate-800">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+              <span class="w-5 h-5 rounded-md bg-slate-800 text-emerald-400 font-mono-code flex items-center justify-center text-xs">2</span>
+              Chuyên đề câu hỏi
+            </div>
+            <div class="flex flex-wrap gap-2" id="category-chips">
+              <button onclick="selectCategory('all')" data-cat="all" class="cat-chip px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-emerald-500 text-slate-950 transition">Tất cả dạng bài</button>
+              <button onclick="selectCategory('pronunciation')" data-cat="pronunciation" class="cat-chip px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-slate-500 transition">Phát âm &amp; Trọng âm</button>
+              <button onclick="selectCategory('vocab_grammar')" data-cat="vocab_grammar" class="cat-chip px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-slate-500 transition">Từ vựng &amp; Ngữ pháp</button>
+              <button onclick="selectCategory('arrangement')" data-cat="arrangement" class="cat-chip px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-slate-500 transition">Sắp xếp câu</button>
+            </div>
+          </div>
+
+          <!-- Length & Shuffle -->
+          <div class="bg-slate-900/65 p-4 sm:p-5 rounded-2xl border border-slate-800 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+                <span class="w-5 h-5 rounded-md bg-slate-800 text-emerald-400 font-mono-code flex items-center justify-center text-xs">3</span>
+                Số lượng câu mỗi lượt
+              </div>
+              <div class="flex flex-wrap gap-2" id="mode-chips">
+                <button onclick="selectMode(15)" data-mode="15" class="mode-chip px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-slate-500 transition">Nhanh (15 câu)</button>
+                <button onclick="selectMode(30)" data-mode="30" class="mode-chip px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-slate-500 transition">Tiêu chuẩn (30 câu)</button>
+                <button onclick="selectMode('all')" data-mode="all" class="mode-chip px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-sky-500 text-slate-950 transition">Làm hết</button>
+              </div>
+            </div>
+
+            <!-- Shuffle Toggle -->
+            <div class="flex items-center justify-between bg-slate-950/60 px-4 py-2.5 rounded-xl border border-slate-800">
+              <span class="font-semibold text-slate-300 text-xs sm:text-sm">Trộn ngẫu nhiên thứ tự câu hỏi</span>
+              <button type="button" id="shuffle-switch" onclick="toggleShuffle()" role="switch" aria-checked="true" class="w-11 h-6 rounded-full bg-emerald-500 p-0.5 flex items-center cursor-pointer transition-colors focus:outline-none">
+                <span id="shuffle-thumb" class="w-5 h-5 rounded-full bg-slate-950 shadow transform translate-x-5 transition-transform"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-slate-800">
+          <div class="flex items-center gap-2.5 text-sm text-slate-300">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span>Đã lọc được <strong id="live-match-count" class="font-mono-code text-emerald-400 text-lg">52</strong> câu hỏi phù hợp</span>
+          </div>
+
+          <button onclick="startGame()" class="w-full sm:w-auto px-9 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-500/25 transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+            <span>Bắt đầu luyện tập</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== SCREEN 2: GAMEPLAY ==================== -->
+    <main id="screen-quiz" class="hidden flex-1 flex flex-col">
+      <!-- Progress Header -->
+      <div class="glass-panel rounded-2xl p-4 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-counter" class="font-mono-code font-extrabold text-base sm:text-lg text-white">Câu 1 / 52</span>
+            <span id="q-unit-badge" class="px-2.5 py-0.5 rounded-md font-mono-code font-bold text-xs bg-sky-500/15 text-sky-300 border border-sky-500/30">UNIT 4</span>
+            <span id="q-cat-badge" class="px-2.5 py-0.5 rounded-md font-semibold text-xs bg-slate-800 text-slate-300 border border-slate-700">Từ vựng</span>
+          </div>
+          <button onclick="openExitModal()" class="px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-rose-950/70 hover:text-rose-300 text-slate-400 border border-slate-700/80 font-semibold text-xs transition">
+            Thoát phiên
+          </button>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-fill" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-400 transition-all duration-300" style="width: 2%"></div>
+        </div>
+      </div>
+
+      <!-- Question Workspace Card -->
+      <div id="question-card" class="glass-panel rounded-3xl shadow-2xl p-5 sm:p-8 mb-5 animate-enter">
+        <!-- Question Prompt -->
+        <div id="q-prompt" class="scalable-question font-bold text-slate-100 mb-6">
+          Loading...
+        </div>
+
+        <!-- Sentence Arrangement Block -->
+        <div id="arrange-box" class="hidden mb-6 bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 sm:p-5 space-y-2.5 scalable-arrange text-slate-200">
+        </div>
+
+        <!-- 4 Tactile Option Cards -->
+        <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        </div>
+
+        <!-- Instant Feedback & Explanation Drawer -->
+        <div id="feedback-box" class="hidden mt-6 p-5 rounded-2xl border animate-enter">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex-1">
+              <div id="feedback-title" class="font-extrabold text-lg sm:text-xl mb-1.5 flex items-center gap-2"></div>
+              <div id="feedback-explain" class="scalable-explain text-slate-200"></div>
+            </div>
+            <button id="next-btn" onclick="nextQuestion()" class="shrink-0 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+              <span id="next-btn-label">Câu tiếp theo</span>
+              <span>→</span>
+            </button>
+          </div>
+          <div class="mt-3 text-xs text-slate-400 hidden sm:block">
+            Nhấn <kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded border border-slate-700 font-mono-code">Enter</kbd> hoặc <kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded border border-slate-700 font-mono-code">Space</kbd> để tiếp tục.
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== SCREEN 3: END / RESULTS ==================== -->
+    <main id="screen-result" class="hidden flex-1 flex flex-col justify-center animate-enter">
+      <div class="glass-panel rounded-3xl shadow-2xl p-6 sm:p-10 max-w-4xl mx-auto w-full">
+        <div class="text-center mb-8">
+          <div id="res-trophy" class="text-5xl sm:text-6xl mb-3">🏆</div>
+          <div id="res-rank-badge" class="inline-block px-4 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono-code font-extrabold text-sm sm:text-base mb-2">
+            XUẤT SẮC
+          </div>
+          <h2 id="res-headline" class="text-2xl sm:text-3xl font-extrabold text-white mb-1.5">
+            Hoàn Thành Phiên Ôn Tập
+          </h2>
+          <p id="res-sub" class="text-slate-400 text-sm sm:text-base">
+            Dưới đây là tổng kết chi tiết kết quả làm bài của bạn.
+          </p>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 text-center">
+            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Điểm số</div>
+            <div id="res-score" class="font-mono-code font-extrabold text-2xl sm:text-3xl text-amber-400">0</div>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 text-center">
+            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Câu đúng</div>
+            <div id="res-correct" class="font-mono-code font-extrabold text-2xl sm:text-3xl text-emerald-400">0/0</div>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 text-center">
+            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Chính xác</div>
+            <div id="res-acc" class="font-mono-code font-extrabold text-2xl sm:text-3xl text-sky-400">0%</div>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 text-center">
+            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Combo tối đa</div>
+            <div id="res-max-combo" class="font-mono-code font-extrabold text-2xl sm:text-3xl text-indigo-400">x1</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+          <button id="btn-retry-wrong" onclick="retryWrongOnly()" class="hidden px-6 py-3.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-sm sm:text-base shadow-lg shadow-rose-500/20 transition">
+            Ôn lại câu sai (<span id="wrong-num">0</span>)
+          </button>
+
+          <button onclick="startGame()" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/20 transition">
+            Làm lại lượt mới
+          </button>
+
+          <button onclick="goHome()" class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-sm sm:text-base transition">
+            Về màn hình chính
+          </button>
+        </div>
+
+        <!-- Detailed Review Accordion -->
+        <div class="border-t border-slate-800 pt-6">
+          <button onclick="toggleReviewList()" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 font-bold text-slate-200 text-sm sm:text-base transition">
+            <span>Xem lại chi tiết toàn bộ câu hỏi &amp; lời giải</span>
+            <span id="review-chevron" class="text-xs font-mono-code text-emerald-400">Mở rộng ▼</span>
+          </button>
+
+          <div id="review-wrapper" class="hidden mt-4 space-y-3">
+            <div class="flex gap-2 mb-3">
+              <button onclick="renderReviewItems('all')" id="rev-tab-all" class="px-3.5 py-1.5 rounded-lg font-bold text-xs bg-emerald-500 text-slate-950">Tất cả</button>
+              <button onclick="renderReviewItems('wrong')" id="rev-tab-wrong" class="px-3.5 py-1.5 rounded-lg font-semibold text-xs bg-slate-800 text-slate-300 hover:bg-rose-950/60">Chỉ câu làm sai</button>
+            </div>
+            <div id="review-list" class="space-y-3 max-h-[430px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Exit Confirmation Modal -->
+  <div id="exit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl shadow-2xl border border-slate-700 max-w-md w-full p-6 text-center animate-enter">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center text-2xl mx-auto mb-3">
+        !
+      </div>
+      <h3 class="text-xl font-extrabold text-white mb-1.5">Dừng lượt luyện tập?</h3>
+      <p class="text-slate-400 text-sm mb-6">Tiến trình của lượt làm bài hiện tại sẽ không được lưu lại.</p>
+      <div class="flex gap-3">
+        <button onclick="closeExitModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition">
+          Tiếp tục làm
+        </button>
+        <button onclick="confirmExitToHome()" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-sm transition">
+          Thoát ra
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. NGÂN HÀNG 52 CÂU HỎI CHUẨN (UNIT 4: URBANISATION & UNIT 5: THE WORLD OF WORK)
+       ========================================================================= */
+    const QUESTIONS = [
+      // -------------------- UNIT 4: URBANISATION (26 CÂU) --------------------
+      {
+        id: 1, unit: "unit4", category: "pronunciation", typeLabel: "Phát âm",
+        q: "Choose the word whose underlined part differs from the other three in pronunciation:",
+        opts: ["pr<u class='pron-u'>o</u>cess", "pr<u class='pron-u'>o</u>blem", "sh<u class='pron-u'>o</u>pping", "m<u class='pron-u'>o</u>dern"],
+        ans: 0,
+        exp: '"process" có chữ "o" phát âm là /əʊ/ (/ˈprəʊ.ses/), trong khi các từ còn lại phát âm là /ɒ/ (problem, shopping, modern).'
+      },
+      {
+        id: 2, unit: "unit4", category: "pronunciation", typeLabel: "Phát âm",
+        q: "Choose the word whose underlined part differs from the other three in pronunciation:",
+        opts: ["incr<u class='pron-u'>ea</u>se", "sp<u class='pron-u'>ea</u>ker", "dis<u class='pron-u'>ea</u>se", "pl<u class='pron-u'>ea</u>sure"],
+        ans: 3,
+        exp: '"pleasure" có "ea" phát âm là /e/ (/ˈpleʒ.ər/), còn "increase, speaker, disease" phát âm là /iː/.'
+      },
+      {
+        id: 3, unit: "unit4", category: "pronunciation", typeLabel: "Trọng âm",
+        q: "Choose the word that differs from the other three in the position of primary stress:",
+        opts: ["concern", "traffic", "village", "neighbour"],
+        ans: 0,
+        exp: '"concern" /kənˈsɜːn/ nhấn âm 2; "traffic, village, neighbour" đều là danh từ 2 âm tiết nhấn âm 1.'
+      },
+      {
+        id: 4, unit: "unit4", category: "pronunciation", typeLabel: "Trọng âm",
+        q: "Choose the word that differs from the other three in the position of primary stress:",
+        opts: ["addition", "resident", "electric", "expensive"],
+        ans: 1,
+        exp: '"resident" /ˈrez.ɪ.dənt/ nhấn âm 1; "addition, electric, expensive" đều nhấn âm 2.'
+      },
+      {
+        id: 5, unit: "unit4", category: "vocab_grammar", typeLabel: "Từ vựng",
+        q: "Many young people move to big cities to ______ better job opportunities.",
+        opts: ["seek", "prevent", "reduce", "protect"],
+        ans: 0,
+        exp: '"seek job opportunities" = tìm kiếm cơ hội việc làm.'
+      },
+      {
+        id: 6, unit: "unit4", category: "vocab_grammar", typeLabel: "Từ vựng",
+        q: "The city’s _______ needs upgrading to meet the demands from its citizens.",
+        opts: ["leisure", "convenience", "infrastructure", "unemployment"],
+        ans: 2,
+        exp: '"infrastructure" (cơ sở hạ tầng) cần được nâng cấp để đáp ứng nhu cầu người dân.'
+      },
+      {
+        id: 7, unit: "unit4", category: "vocab_grammar", typeLabel: "Từ vựng",
+        q: "Traffic in the ________ is a nightmare for commuters.",
+        opts: ["resident", "rush hour", "urbanization", "concern"],
+        ans: 1,
+        exp: '"rush hour" (giờ cao điểm) – giao thông giờ cao điểm là nỗi ác mộng với người đi làm.'
+      },
+      {
+        id: 8, unit: "unit4", category: "vocab_grammar", typeLabel: "Từ vựng",
+        q: "The government plans to improve public transport to reduce traffic ______.",
+        opts: ["pollution", "congestion", "facility", "employment"],
+        ans: 1,
+        exp: 'Cụm từ cố định "traffic congestion" = tắc nghẽn giao thông.'
+      },
+      {
+        id: 9, unit: "unit4", category: "vocab_grammar", typeLabel: "Giới từ",
+        q: "Many city residents suffer ______ air pollution every day.",
+        opts: ["of", "about", "from", "by"],
+        ans: 2,
+        exp: 'Cấu trúc "suffer from sth" = chịu đựng, bị ảnh hưởng bởi điều gì.'
+      },
+      {
+        id: 10, unit: "unit4", category: "vocab_grammar", typeLabel: "Giới từ",
+        q: "Thousands of people migrate ______ rural areas to large cities every year.",
+        opts: ["on", "from", "at", "about"],
+        ans: 1,
+        exp: 'Cấu trúc "migrate from A to B" = di cư từ A đến B.'
+      },
+      {
+        id: 11, unit: "unit4", category: "vocab_grammar", typeLabel: "Giới từ",
+        q: "The new policy will contribute ______ sustainable urban development.",
+        opts: ["with", "on", "to", "for"],
+        ans: 2,
+        exp: 'Cấu trúc "contribute to sth" = đóng góp vào việc gì.'
+      },
+      {
+        id: 12, unit: "unit4", category: "vocab_grammar", typeLabel: "Lượng từ / So sánh",
+        q: "There are ______ high-rise buildings in the city centre than there were ten years ago.",
+        opts: ["much", "more", "little", "less"],
+        ans: 1,
+        exp: 'Có "than" và danh từ đếm được số nhiều "high-rise buildings" → dùng so sánh hơn "more".'
+      },
+      {
+        id: 13, unit: "unit4", category: "vocab_grammar", typeLabel: "Lượng từ",
+        q: "Only ______ people choose to move back to the countryside after living in a city.",
+        opts: ["a few", "much", "every", "another"],
+        ans: 0,
+        exp: '"people" là danh từ đếm được số nhiều → dùng "only a few" (chỉ một vài người).'
+      },
+      {
+        id: 14, unit: "unit4", category: "vocab_grammar", typeLabel: "Từ loại (Word form)",
+        q: "Rapid ______ has changed the appearance of many Vietnamese cities.",
+        opts: ["urban", "urbanise", "urbanisation", "urbanising"],
+        ans: 2,
+        exp: 'Sau tính từ "Rapid" cần một danh từ làm chủ ngữ → "urbanisation" (sự đô thị hóa).'
+      },
+      {
+        id: 15, unit: "unit4", category: "vocab_grammar", typeLabel: "Từ loại (Word form)",
+        q: "The government is investing heavily in infrastructure ______.",
+        opts: ["develop", "developed", "development", "developing"],
+        ans: 2,
+        exp: 'Cụm danh từ "infrastructure development" (phát triển cơ sở hạ tầng).'
+      },
+      {
+        id: 16, unit: "unit4", category: "vocab_grammar", typeLabel: "Từ loại (Word form)",
+        q: "The city needs more ______ housing for low-income families.",
+        opts: ["afford", "affordable", "affordability", "affordably"],
+        ans: 1,
+        exp: 'Trước danh từ "housing" cần tính từ → "affordable housing" (nhà ở giá cả phải chăng).'
+      },
+      {
+        id: 17, unit: "unit4", category: "vocab_grammar", typeLabel: "Từ loại (Word form)",
+        q: "Many young people leave their hometown because of ______.",
+        opts: ["employ", "employment", "unemployed", "unemployment"],
+        ans: 3,
+        exp: 'Sau "because of" cần danh từ; về nghĩa là rời quê vì "unemployment" (tình trạng thất nghiệp).'
+      },
+      {
+        id: 18, unit: "unit4", category: "vocab_grammar", typeLabel: "Từ loại (Word form)",
+        q: "The increase in ______ has led to the expansion of urban neighborhoods to accommodate growing populations.",
+        opts: ["immigrate", "immigration", "immigrant", "immigrated"],
+        ans: 1,
+        exp: 'Sau giới từ "in" cần danh từ chỉ quá trình/hiện tượng → "immigration" (sự nhập cư).'
+      },
+      {
+        id: 19, unit: "unit4", category: "vocab_grammar", typeLabel: "Ngữ pháp (Thì HTHT)",
+        q: "This is the first time Henry ______ Ho Chi Minh’s Mausoleum.",
+        opts: ["visited", "visits", "has visited", "had visited"],
+        ans: 2,
+        exp: 'Cấu trúc "This is the first time + S + have/has + V3/ed" (thì Hiện tại hoàn thành).'
+      },
+      {
+        id: 20, unit: "unit4", category: "vocab_grammar", typeLabel: "So sánh kép",
+        q: "Property prices are getting ______ expensive.",
+        opts: ["more and more", "more and most", "most and more", "most and most"],
+        ans: 0,
+        exp: 'So sánh kép với tính từ dài "expensive": "more and more + adj" (ngày càng đắt đỏ).'
+      },
+      {
+        id: 21, unit: "unit4", category: "vocab_grammar", typeLabel: "So sánh kép",
+        q: "The more houses we build, _____ space we have for planting trees.",
+        opts: ["the least", "the less than", "less", "the less"],
+        ans: 3,
+        exp: 'So sánh kép đồng tiến "The more ..., the less ..." (Càng xây nhiều nhà, càng có ít không gian trồng cây).'
+      },
+      {
+        id: 22, unit: "unit4", category: "vocab_grammar", typeLabel: "Mạo từ",
+        q: "He is _______ honest man who always tells the truth.",
+        opts: ["an", "a", "the", "no article"],
+        ans: 0,
+        exp: '"honest" có âm "h" câm, bắt đầu bằng nguyên âm /ɒ/ → dùng mạo từ "an".'
+      },
+      {
+        id: 23, unit: "unit4", category: "vocab_grammar", typeLabel: "Mạo từ",
+        q: "He enjoys playing ________ guitar in his free time.",
+        opts: ["a", "an", "the", "no article"],
+        ans: 2,
+        exp: 'Trước tên nhạc cụ khi đi với động từ "play" luôn dùng mạo từ "the" (play the guitar).'
+      },
+      {
+        id: 24, unit: "unit4", category: "vocab_grammar", typeLabel: "Mạo từ",
+        q: "She is _______ student in my English class.",
+        opts: ["an", "a", "the", "no article"],
+        ans: 1,
+        exp: '"student" là danh từ đếm được số ít bắt đầu bằng phụ âm /s/, nhắc đến lần đầu → dùng "a".'
+      },
+      {
+        id: 25, unit: "unit4", category: "arrangement", typeLabel: "Sắp xếp câu",
+        q: "Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful paragraph:",
+        lines: [
+          "a. More parks should be built in urban areas.",
+          "b. Green spaces improve people's health.",
+          "c. They also help reduce air pollution."
+        ],
+        opts: ["b – a – c", "a – b – c", "c – b – a", "a – c – b"],
+        ans: 1,
+        exp: 'Câu (a) nêu luận điểm chính (nên xây thêm công viên), câu (b) nêu lợi ích 1 (cải thiện sức khỏe), câu (c) dùng "also" bổ sung lợi ích 2 (giảm ô nhiễm không khí).'
+      },
+      {
+        id: 26, unit: "unit4", category: "arrangement", typeLabel: "Sắp xếp câu",
+        q: "Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful paragraph:",
+        lines: [
+          "a. These problems require effective solutions.",
+          "b. Urbanization has brought many benefits.",
+          "c. However, it has also caused traffic congestion and pollution.",
+          "d. Governments should invest in better public transport."
+        ],
+        opts: ["b – c – a – d", "c – b – a – d", "b – a – c – d", "d – b – c – a"],
+        ans: 0,
+        exp: '(b) Giới thiệu mặt tích cực của đô thị hóa → (c) "However" chuyển sang mặt hạn chế (tắc đường, ô nhiễm) → (a) "These problems" nối tiếp nói cần giải pháp → (d) Đưa ra giải pháp cụ thể.'
+      },
+
+      // -------------------- UNIT 5: THE WORLD OF WORK (26 CÂU) --------------------
+      {
+        id: 27, unit: "unit5", category: "pronunciation", typeLabel: "Phát âm",
+        q: "Choose the word whose underlined part differs from the other three in pronunciation:",
+        opts: ["b<u class='pron-u'>o</u>nus", "empl<u class='pron-u'>o</u>y", "<u class='pron-u'>o</u>vertime", "l<u class='pron-u'>o</u>cal"],
+        ans: 1,
+        exp: '"employ" có chữ "o" (trong oy) phát âm là /ɔɪ/ (/ɪmˈplɔɪ/), còn "bonus, overtime, local" phát âm là /əʊ/.'
+      },
+      {
+        id: 28, unit: "unit5", category: "pronunciation", typeLabel: "Phát âm",
+        q: "Choose the word whose underlined part differs from the other three in pronunciation:",
+        opts: ["candida<u class='pron-u'>t</u>e", "pic<u class='pron-u'>t</u>ure", "<u class='pron-u'>t</u>echnical", "concen<u class='pron-u'>t</u>rate"],
+        ans: 1,
+        exp: '"picture" có chữ "t" phát âm là /tʃ/ (/ˈpɪk.tʃər/), trong khi "candidate, technical, concentrate" phát âm là /t/.'
+      },
+      {
+        id: 29, unit: "unit5", category: "pronunciation", typeLabel: "Trọng âm",
+        q: "Choose the word that differs from the other three in the position of primary stress:",
+        opts: ["retire", "apply", "follow", "employ"],
+        ans: 2,
+        exp: '"follow" /ˈfɒl.əʊ/ nhấn âm 1; "retire, apply, employ" đều là động từ 2 âm tiết nhấn âm 2.'
+      },
+      {
+        id: 30, unit: "unit5", category: "pronunciation", typeLabel: "Trọng âm",
+        q: "Choose the word that differs from the other three in the position of primary stress:",
+        opts: ["challenging", "demanding", "interesting", "relevant"],
+        ans: 1,
+        exp: '"demanding" /dɪˈmɑːn.dɪŋ/ nhấn âm 2; "challenging, interesting, relevant" đều nhấn âm 1.'
+      },
+      {
+        id: 31, unit: "unit5", category: "vocab_grammar", typeLabel: "Từ vựng",
+        q: "Ms Smith devoted her entire life to social work because she knew that it was a ______ career.",
+        opts: ["rewarding", "difficult", "relevant", "demanding"],
+        ans: 0,
+        exp: '"rewarding career" = nghề nghiệp đáng làm, mang lại nhiều niềm vui và giá trị.'
+      },
+      {
+        id: 32, unit: "unit5", category: "vocab_grammar", typeLabel: "Từ vựng",
+        q: "Working _______ requires adjusting one’s lifestyle to accommodate sleeping during the day.",
+        opts: ["nine-to-five", "day shifts", "night shifts", "office hours"],
+        ans: 2,
+        exp: '"night shifts" (ca đêm) đòi hỏi phải điều chỉnh lịch sinh hoạt để ngủ vào ban ngày.'
+      },
+      {
+        id: 33, unit: "unit5", category: "vocab_grammar", typeLabel: "Từ vựng",
+        q: "Many companies offer ______ training programs to help employees develop new abilities and improve performance.",
+        opts: ["job search", "jobless", "for-the-job", "on-the-job"],
+        ans: 3,
+        exp: 'Cụm từ cố định "on-the-job training" = đào tạo tại chỗ / đào tạo trong quá trình làm việc.'
+      },
+      {
+        id: 34, unit: "unit5", category: "vocab_grammar", typeLabel: "Từ vựng",
+        q: "The company posted a ______ for a software developer on their website.",
+        opts: ["blank", "vacancy", "gap", "hole"],
+        ans: 1,
+        exp: '"vacancy" = vị trí tuyển dụng còn trống.'
+      },
+      {
+        id: 35, unit: "unit5", category: "vocab_grammar", typeLabel: "Giới từ",
+        q: "Her first novel was loosely based ______ her own experience as a doctor.",
+        opts: ["on", "over", "up", "away"],
+        ans: 0,
+        exp: 'Cấu trúc "be based on sth" = dựa trên điều gì.'
+      },
+      {
+        id: 36, unit: "unit5", category: "vocab_grammar", typeLabel: "Giới từ",
+        q: "There are usually a lot of job seekers applying _____ one position. Only a few of them are shortlisted for an interview.",
+        opts: ["at", "to", "for", "in"],
+        ans: 2,
+        exp: 'Cấu trúc "apply for a position/job" = nộp đơn ứng tuyển vào vị trí nào.'
+      },
+      {
+        id: 37, unit: "unit5", category: "vocab_grammar", typeLabel: "Giới từ",
+        q: "The occurrence of the disease is apparently related ______ standards of hygiene.",
+        opts: ["on", "after", "to", "with"],
+        ans: 2,
+        exp: 'Cấu trúc "be related to sth" = có liên quan đến điều gì.'
+      },
+      {
+        id: 38, unit: "unit5", category: "vocab_grammar", typeLabel: "Lượng từ",
+        q: "There are ______ job opportunities for young people who have good digital skills today.",
+        opts: ["much", "many", "little", "a little"],
+        ans: 1,
+        exp: '"job opportunities" là danh từ đếm được số nhiều → dùng "many".'
+      },
+      {
+        id: 39, unit: "unit5", category: "vocab_grammar", typeLabel: "Lượng từ",
+        q: "______ applicants had enough work experience, so the company extended the application deadline.",
+        opts: ["Much", "Little", "Few", "A little"],
+        ans: 2,
+        exp: '"applicants" là danh từ đếm được số nhiều; về nghĩa "rất ít (không đủ)" nên công ty phải gia hạn → dùng "Few".'
+      },
+      {
+        id: 40, unit: "unit5", category: "vocab_grammar", typeLabel: "Từ loại (Word form)",
+        q: "My father’s company currently _____________ 50 workers in total.",
+        opts: ["employment", "employ", "employable", "employer"],
+        ans: 1,
+        exp: 'Câu thiếu động từ chính sau chủ ngữ "My father\'s company" → chọn dạng động từ "employ" (lưu ý chuẩn ngữ pháp chia số ít là "employs").'
+      },
+      {
+        id: 41, unit: "unit5", category: "vocab_grammar", typeLabel: "Từ loại (Word form)",
+        q: "With her _______ and experience, she would seem to be ideally suited to the job.",
+        opts: ["qualify", "qualified", "qualifying", "qualification"],
+        ans: 3,
+        exp: 'Sau tính từ sở hữu "her" và song song với danh từ "experience" cần một danh từ → "qualification" (bằng cấp, trình độ chuyên môn).'
+      },
+      {
+        id: 42, unit: "unit5", category: "vocab_grammar", typeLabel: "Từ loại (Word form)",
+        q: "Environmental impact is now a major _______ for companies like Unilever and Nestlé.",
+        opts: ["consideration", "considerable", "consider", "considerate"],
+        ans: 0,
+        exp: 'Sau "a major" (mạo từ + tính từ) cần danh từ → "consideration" (mối cân nhắc, yếu tố xem xét).'
+      },
+      {
+        id: 43, unit: "unit5", category: "vocab_grammar", typeLabel: "Từ loại (Word form)",
+        q: "One disadvantage of a nine-to-five job is that the hours are not usually ______.",
+        opts: ["flexibly", "flexible", "flexibility", "inflexibility"],
+        ans: 1,
+        exp: 'Sau động từ tobe "are not usually" cần tính từ → "flexible" (linh hoạt).'
+      },
+      {
+        id: 44, unit: "unit5", category: "vocab_grammar", typeLabel: "Từ loại (Word form)",
+        q: "Your ________ letter should provide details about your experience or skills listed on your CV.",
+        opts: ["application", "applicant", "applicable", "apply"],
+        ans: 0,
+        exp: 'Cụm danh từ cố định "application letter" = thư xin việc.'
+      },
+      {
+        id: 45, unit: "unit5", category: "vocab_grammar", typeLabel: "Liên từ",
+        q: "My grandparents don’t want to live in the city ______ they don’t like the crowded streets and the traffic jams.",
+        opts: ["although", "because", "moreover", "if"],
+        ans: 1,
+        exp: 'Mệnh đề sau nêu lý do ông bà không muốn sống ở thành phố → dùng "because" (bởi vì).'
+      },
+      {
+        id: 46, unit: "unit5", category: "vocab_grammar", typeLabel: "Liên từ",
+        q: "The team collaborated effectively, and ________, they achieved their goals.",
+        opts: ["as a result", "because", "although", "not only"],
+        ans: 0,
+        exp: '"as a result" (kết quả là) dùng để chỉ hệ quả của việc làm việc nhóm hiệu quả.'
+      },
+      {
+        id: 47, unit: "unit5", category: "vocab_grammar", typeLabel: "Liên từ",
+        q: "_______ changes in the industry, the company adapted and thrived.",
+        opts: ["Although", "In spite of", "Because", "However"],
+        ans: 1,
+        exp: 'Theo sau là cụm danh từ "changes in the industry" và mang nghĩa nhượng bộ → dùng "In spite of" (mặc dù).'
+      },
+      {
+        id: 48, unit: "unit5", category: "vocab_grammar", typeLabel: "Liên từ tương quan",
+        q: "Effective time management helps individuals not only meet deadlines ______ maintain work-life balance.",
+        opts: ["in spite", "and", "but also", "but"],
+        ans: 2,
+        exp: 'Cấu trúc tương quan "not only ... but also ..." (không những ... mà còn ...).'
+      },
+      {
+        id: 49, unit: "unit5", category: "vocab_grammar", typeLabel: "Liên từ mục đích",
+        q: "Employees need to set goals _____ they have a clear direction for their work.",
+        opts: ["because", "so that", "although", "in order"],
+        ans: 1,
+        exp: '"so that + mệnh đề" = để mà (chỉ mục đích). "in order" phải đi với "to V" hoặc "that".'
+      },
+      {
+        id: 50, unit: "unit5", category: "vocab_grammar", typeLabel: "Liên từ đối lập",
+        q: "Some people prefer working independently, ______ others thrive in a team environment.",
+        opts: ["since", "so", "because", "while"],
+        ans: 3,
+        exp: '"while" (trong khi đó) dùng để nối hai vế câu mang ý đối lập nhau.'
+      },
+      {
+        id: 51, unit: "unit5", category: "arrangement", typeLabel: "Sắp xếp hội thoại",
+        q: "Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful dialogue:",
+        lines: [
+          "a. Isabella: I think so. More companies are emphasizing mental health and work-life balance.",
+          "b. Jack: That’s a big shift. It’s about creating a supportive environment, not just focusing on profits.",
+          "c. Jack: Do you think work culture is changing for the better?"
+        ],
+        opts: ["c – b – a", "b – a – c", "b – c – a", "c – a – b"],
+        ans: 3,
+        exp: '(c) Jack đặt câu hỏi về văn hóa làm việc → (a) Isabella trả lời đồng tình ("I think so") → (b) Jack bình luận tiếp về sự thay đổi đó ("That\'s a big shift").'
+      },
+      {
+        id: 52, unit: "unit5", category: "arrangement", typeLabel: "Sắp xếp bức thư",
+        q: "Mark the letter A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful letter:",
+        header: "Dear Nam,",
+        lines: [
+          "a. Although the job can be challenging at times, my colleagues are friendly and always ready to help me.",
+          "b. I hope this experience will give me useful skills for my future career.",
+          "c. I’m writing to tell you about my new part-time job at a local bookstore.",
+          "d. So far, I have learned a lot about communicating with customers and working in a team."
+        ],
+        footer: "Best wishes,\nMinh",
+        opts: ["a – c – b – d", "c – a – d – b", "c – d – b – a", "d – a – c – b"],
+        ans: 1,
+        exp: '(c) Mở đầu thư nêu lý do viết về công việc bán thời gian mới → (a) Nói về tính chất công việc và đồng nghiệp → (d) Chia sẻ những điều đã học được cho đến nay → (b) Kết thư nêu kỳ vọng cho tương lai.'
+      }
+    ];
+
+    /* =========================================================================
+       2. TRẠNG THÁI ỨNG DỤNG
+       ========================================================================= */
+    let selectedUnit = 'all';         // 'all', 'unit4', 'unit5'
+    let selectedCategory = 'all';     // 'all', 'pronunciation', 'vocab_grammar', 'arrangement'
+    let selectedMode = 'all';         // 15, 30, 'all'
+    let shuffleEnabled = true;
+    let soundEnabled = true;
+
+    const FONT_LEVELS = [
+      { label: "Chuẩn", scale: 1.0 },
+      { label: "To", scale: 1.2 },
+      { label: "Siêu to", scale: 1.4 }
+    ];
+    let fontLevelIdx = 0;
+
+    let queue = [];
+    let currentIdx = 0;
+    let score = 0;
+    let streak = 0;
+    let maxCombo = 1;
+    let correctCount = 0;
+    let answeredHistory = [];
+    let isAnswered = false;
+    let reviewOpen = false;
+
+    /* =========================================================================
+       3. HỆ THỐNG ÂM THANH WEB AUDIO API
+       ========================================================================= */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, startOffset, duration, type = 'triangle', gainVal = 0.12) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + startOffset);
+      gain.gain.exponentialRampToValueAtTime(gainVal, ctx.currentTime + startOffset + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startOffset + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + startOffset);
+      osc.stop(ctx.currentTime + startOffset + duration + 0.02);
+    }
+
+    function playSound(kind) {
+      if (!soundEnabled) return;
+      try {
+        if (kind === 'click') {
+          playTone(620, 0, 0.05, 'sine', 0.07);
+        } else if (kind === 'correct') {
+          playTone(523.25, 0, 0.13, 'triangle', 0.14);
+          playTone(659.25, 0.08, 0.15, 'triangle', 0.14);
+          playTone(783.99, 0.16, 0.2, 'triangle', 0.15);
+          playTone(1046.5, 0.24, 0.28, 'sine', 0.14);
+        } else if (kind === 'wrong') {
+          playTone(230, 0, 0.15, 'sawtooth', 0.08);
+          playTone(180, 0.13, 0.22, 'sawtooth', 0.08);
+        } else if (kind === 'fanfare') {
+          playTone(523.25, 0, 0.14, 'triangle', 0.15);
+          playTone(659.25, 0.12, 0.14, 'triangle', 0.15);
+          playTone(783.99, 0.24, 0.16, 'triangle', 0.15);
+          playTone(1046.5, 0.38, 0.42, 'triangle', 0.17);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-text').textContent = soundEnabled ? 'Âm thanh' : 'Đã tắt';
+      if (soundEnabled) playSound('click');
+    }
+
+    /* =========================================================================
+       4. ĐIỀU CHỈNH CỠ CHỮ (3 MỨC)
+       ========================================================================= */
+    function applyFontLevel() {
+      const lvl = FONT_LEVELS[fontLevelIdx];
+      document.documentElement.style.setProperty('--font-scale', lvl.scale);
+      document.getElementById('font-level-label').textContent = lvl.label;
+    }
+
+    function stepFontSize(delta) {
+      fontLevelIdx = Math.max(0, Math.min(FONT_LEVELS.length - 1, fontLevelIdx + delta));
+      applyFontLevel();
+      playSound('click');
+    }
+
+    function cycleFontSize() {
+      fontLevelIdx = (fontLevelIdx + 1) % FONT_LEVELS.length;
+      applyFontLevel();
+      playSound('click');
+    }
+
+    /* =========================================================================
+       5. BỘ LỌC & CẤU HÌNH TRANG CHỦ
+       ========================================================================= */
+    function getFilteredQuestions() {
+      return QUESTIONS.filter(q => {
+        const uMatch = selectedUnit === 'all' || q.unit === selectedUnit;
+        const cMatch = selectedCategory === 'all' || q.category === selectedCategory;
+        return uMatch && cMatch;
+      });
+    }
+
+    function updateLiveCount() {
+      const filtered = getFilteredQuestions();
+      const count = selectedMode === 'all' ? filtered.length : Math.min(selectedMode, filtered.length);
+      document.getElementById('live-match-count').textContent = count;
+    }
+
+    function selectUnit(unit) {
+      selectedUnit = unit;
+      playSound('click');
+
+      const config = {
+        all: {
+          active: 'text-left p-4 sm:p-5 rounded-2xl border-2 border-emerald-500 bg-emerald-950/35 relative transition hover:bg-emerald-950/50',
+          badgeBg: 'bg-emerald-500 text-slate-950'
+        },
+        unit4: {
+          active: 'text-left p-4 sm:p-5 rounded-2xl border-2 border-sky-500 bg-sky-950/35 relative transition hover:bg-sky-950/50',
+          badgeBg: 'bg-sky-400 text-slate-950'
+        },
+        unit5: {
+          active: 'text-left p-4 sm:p-5 rounded-2xl border-2 border-indigo-500 bg-indigo-950/35 relative transition hover:bg-indigo-950/50',
+          badgeBg: 'bg-indigo-400 text-slate-950'
+        }
+      };
+
+      const inactive = 'text-left p-4 sm:p-5 rounded-2xl border border-slate-800 bg-slate-900/60 hover:border-slate-600 relative transition';
+
+      ['all', 'unit4', 'unit5'].forEach(u => {
+        const el = document.getElementById('unit-' + u);
+        const oldBadge = el.querySelector('.unit-badge');
+        if (oldBadge) oldBadge.remove();
+
+        if (u === unit) {
+          el.className = config[u].active;
+          const b = document.createElement('div');
+          b.className = `unit-badge absolute top-3.5 right-3.5 ${config[u].badgeBg} text-[11px] font-extrabold px-2.5 py-0.5 rounded-full`;
+          b.textContent = 'Đang chọn';
+          el.appendChild(b);
+        } else {
+          el.className = inactive;
+        }
+      });
+
+      updateLiveCount();
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      playSound('click');
+      document.querySelectorAll('.cat-chip').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-chip px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-emerald-500 text-slate-950 transition';
+        } else {
+          btn.className = 'cat-chip px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-slate-500 transition';
+        }
+      });
+      updateLiveCount();
+    }
+
+    function selectMode(mode) {
+      selectedMode = mode;
+      playSound('click');
+      document.querySelectorAll('.mode-chip').forEach(btn => {
+        if (String(btn.dataset.mode) === String(mode)) {
+          btn.className = 'mode-chip px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-sky-500 text-slate-950 transition';
+        } else {
+          btn.className = 'mode-chip px-3.5 py-2 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-slate-500 transition';
+        }
+      });
+      updateLiveCount();
+    }
+
+    function toggleShuffle() {
+      shuffleEnabled = !shuffleEnabled;
+      playSound('click');
+      const sw = document.getElementById('shuffle-switch');
+      const thumb = document.getElementById('shuffle-thumb');
+      sw.setAttribute('aria-checked', String(shuffleEnabled));
+      if (shuffleEnabled) {
+        sw.classList.replace('bg-slate-700', 'bg-emerald-500');
+        thumb.classList.add('translate-x-5');
+      } else {
+        sw.classList.replace('bg-emerald-500', 'bg-slate-700');
+        thumb.classList.remove('translate-x-5');
+      }
+    }
+
+    /* =========================================================================
+       6. LOGIC LÀM BÀI TRẮC NGHIỆM
+       ========================================================================= */
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getComboMultiplier(s) {
+      if (s >= 6) return 4;
+      if (s >= 4) return 3;
+      if (s >= 2) return 2;
+      return 1;
+    }
+
+    function startGame(customList = null) {
+      playSound('click');
+      let pool = customList ? [...customList] : getFilteredQuestions();
+      if (!customList) {
+        if (shuffleEnabled) pool = shuffleArray(pool);
+        if (selectedMode !== 'all' && pool.length > selectedMode) {
+          pool = pool.slice(0, selectedMode);
+        }
+      }
+      if (pool.length === 0) return;
+
+      queue = pool;
+      currentIdx = 0;
+      score = 0;
+      streak = 0;
+      maxCombo = 1;
+      correctCount = 0;
+      answeredHistory = [];
+      isAnswered = false;
+
+      showScreen('quiz');
+      document.getElementById('nav-stats').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function showScreen(name) {
+      ['home', 'quiz', 'result'].forEach(s => {
+        document.getElementById('screen-' + s).classList.toggle('hidden', s !== name);
+      });
+      if (name !== 'quiz') {
+        document.getElementById('nav-stats').classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavHUD() {
+      const mult = getComboMultiplier(streak);
+      document.getElementById('nav-score').textContent = score;
+      document.getElementById('nav-combo').textContent = `x${mult}`;
+    }
+
+    function renderQuestion() {
+      isAnswered = false;
+      const item = queue[currentIdx];
+      const total = queue.length;
+
+      updateNavHUD();
+      document.getElementById('q-counter').textContent = `Câu ${currentIdx + 1} / ${total}`;
+      const pct = Math.max(3, Math.round((currentIdx / total) * 100));
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+
+      // Unit & Category Badges
+      const uBadge = document.getElementById('q-unit-badge');
+      if (item.unit === 'unit4') {
+        uBadge.textContent = 'UNIT 4: URBANISATION';
+        uBadge.className = 'px-2.5 py-0.5 rounded-md font-mono-code font-bold text-xs bg-sky-500/15 text-sky-300 border border-sky-500/30';
+      } else {
+        uBadge.textContent = 'UNIT 5: THE WORLD OF WORK';
+        uBadge.className = 'px-2.5 py-0.5 rounded-md font-mono-code font-bold text-xs bg-indigo-500/15 text-indigo-300 border border-indigo-500/30';
+      }
+      document.getElementById('q-cat-badge').textContent = item.typeLabel;
+
+      // Prompt
+      document.getElementById('q-prompt').innerHTML = item.q;
+
+      // Sentence Arrangement Box
+      const arrangeBox = document.getElementById('arrange-box');
+      if (item.lines && item.lines.length > 0) {
+        let html = '';
+        if (item.header) {
+          html += `<div class="font-bold text-emerald-400 italic">${item.header}</div>`;
+        }
+        item.lines.forEach(line => {
+          html += `<div class="bg-slate-950/75 px-4 py-2.5 rounded-xl border border-slate-800 font-medium text-slate-200">${line}</div>`;
+        });
+        if (item.footer) {
+          html += `<div class="font-bold text-emerald-400 italic whitespace-pre-line pt-1">${item.footer}</div>`;
+        }
+        arrangeBox.innerHTML = html;
+        arrangeBox.classList.remove('hidden');
+      } else {
+        arrangeBox.classList.add('hidden');
+      }
+
+      // 4 Option Cards
+      const letters = ['A', 'B', 'C', 'D'];
+      const badgeColors = [
+        'bg-rose-500/15 text-rose-300 border-rose-500/30',
+        'bg-sky-500/15 text-sky-300 border-sky-500/30',
+        'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+      ];
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+
+      item.opts.forEach((optHtml, idx) => {
+        const letter = letters[idx];
+        const btn = document.createElement('button');
+        btn.className = 'option-card rounded-2xl p-4 sm:p-5 text-left flex items-center gap-3.5 focus:outline-none group';
+        btn.innerHTML = `
+          <span class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl border ${badgeColors[idx]} flex items-center justify-center font-mono-code font-extrabold text-base sm:text-lg transition group-hover:scale-105">
+            ${letter}
+          </span>
+          <span class="scalable-option font-semibold text-slate-100 flex-1">${optHtml}</span>
+        `;
+        btn.onclick = () => selectAnswer(idx);
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('feedback-box').classList.add('hidden');
+
+      const card = document.getElementById('question-card');
+      card.classList.remove('animate-enter');
+      void card.offsetWidth;
+      card.classList.add('animate-enter');
+    }
+
+    function selectAnswer(chosenIdx) {
+      if (isAnswered) return;
+      isAnswered = true;
+
+      const item = queue[currentIdx];
+      const isCorrect = chosenIdx === item.ans;
+      answeredHistory.push({ item, chosenIdx, isCorrect });
+
+      const btns = document.querySelectorAll('#options-grid button');
+      btns.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.ans) {
+          b.classList.add('opt-correct');
+          b.innerHTML += `<span class="text-emerald-400 font-mono-code font-extrabold text-lg ml-1">✓</span>`;
+        } else if (idx === chosenIdx && !isCorrect) {
+          b.classList.add('opt-wrong');
+          b.innerHTML += `<span class="text-rose-400 font-mono-code font-extrabold text-lg ml-1">✕</span>`;
+        } else {
+          b.classList.add('opt-dimmed');
+        }
+      });
+
+      const fbBox = document.getElementById('feedback-box');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbExplain = document.getElementById('feedback-explain');
+
+      if (isCorrect) {
+        correctCount++;
+        streak++;
+        const mult = getComboMultiplier(streak);
+        if (mult > maxCombo) maxCombo = mult;
+        const gained = 100 * mult;
+        score += gained;
+
+        playSound('correct');
+        launchConfetti(mult >= 2 ? 50 : 26);
+
+        const comboBadge = document.getElementById('nav-combo-badge');
+        comboBadge.classList.remove('animate-combo');
+        void comboBadge.offsetWidth;
+        comboBadge.classList.add('animate-combo');
+
+        fbBox.className = 'mt-6 p-5 rounded-2xl border border-emerald-500/40 bg-emerald-950/35 animate-enter';
+        fbTitle.className = 'font-extrabold text-lg sm:text-xl mb-1.5 text-emerald-400 flex items-center gap-2';
+        fbTitle.innerHTML = mult > 1
+          ? `<span>✓ Chính xác! +${gained} điểm (Combo x${mult})</span>`
+          : `<span>✓ Chính xác! +${gained} điểm</span>`;
+      } else {
+        streak = 0;
+        playSound('wrong');
+
+        const correctLetter = ['A', 'B', 'C', 'D'][item.ans];
+        fbBox.className = 'mt-6 p-5 rounded-2xl border border-rose-500/40 bg-rose-950/35 animate-enter';
+        fbTitle.className = 'font-extrabold text-lg sm:text-xl mb-1.5 text-rose-400 flex items-center gap-2';
+        fbTitle.innerHTML = `<span>✕ Chưa chính xác — Đáp án đúng là ${correctLetter}</span>`;
+      }
+
+      fbExplain.innerHTML = `<strong class="text-amber-300">Giải thích:</strong> ${item.exp}`;
+      document.getElementById('next-btn-label').textContent =
+        currentIdx === queue.length - 1 ? 'Xem tổng kết' : 'Câu tiếp theo';
+
+      fbBox.classList.remove('hidden');
+      updateNavHUD();
+
+      const pct = Math.round(((currentIdx + 1) / queue.length) * 100);
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+
+      setTimeout(() => {
+        fbBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 90);
+    }
+
+    function nextQuestion() {
+      playSound('click');
+      if (currentIdx < queue.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    /* =========================================================================
+       7. MÀN HÌNH KẾT QUẢ & XEM LẠI BÀI LÀM
+       ========================================================================= */
+    function showResults() {
+      showScreen('result');
+      playSound('fanfare');
+      launchConfetti(100);
+
+      const total = queue.length;
+      const acc = Math.round((correctCount / total) * 100);
+
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-correct').textContent = `${correctCount}/${total}`;
+      document.getElementById('res-acc').textContent = `${acc}%`;
+      document.getElementById('res-max-combo').textContent = `x${maxCombo}`;
+
+      let trophy = '📘', rank = 'CẦN CỐ GẮNG', sub = 'Hãy rà soát lại các câu làm sai bên dưới để nắm chắc kiến thức nhé.';
+      if (acc >= 90) {
+        trophy = '👑'; rank = 'XUẤT SẮC TUYỆT ĐỐI'; sub = 'Bạn đã nắm vững toàn bộ trọng tâm kiến thức Unit 4 & Unit 5!';
+      } else if (acc >= 75) {
+        trophy = '🏆'; rank = 'RẤT TỐT'; sub = 'Kết quả ấn tượng! Chỉ cần ôn lại vài câu sai nhỏ là hoàn hảo.';
+      } else if (acc >= 50) {
+        trophy = '🎯'; rank = 'ĐẠT YÊU CẦU'; sub = 'Nền tảng khá ổn, hãy luyện lại các câu sai để nâng cao độ chính xác.';
+      }
+
+      document.getElementById('res-trophy').textContent = trophy;
+      document.getElementById('res-rank-badge').textContent = rank;
+      document.getElementById('res-sub').textContent = sub;
+
+      const wrongList = answeredHistory.filter(h => !h.isCorrect);
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      if (wrongList.length > 0) {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('wrong-num').textContent = wrongList.length;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      reviewOpen = false;
+      document.getElementById('review-wrapper').classList.add('hidden');
+      document.getElementById('review-chevron').textContent = 'Mở rộng ▼';
+      renderReviewItems('all');
+    }
+
+    function retryWrongOnly() {
+      const wrongItems = answeredHistory.filter(h => !h.isCorrect).map(h => h.item);
+      if (wrongItems.length === 0) return;
+      startGame(wrongItems);
+    }
+
+    function toggleReviewList() {
+      reviewOpen = !reviewOpen;
+      playSound('click');
+      document.getElementById('review-wrapper').classList.toggle('hidden', !reviewOpen);
+      document.getElementById('review-chevron').textContent = reviewOpen ? 'Thu gọn ▲' : 'Mở rộng ▼';
+    }
+
+    function renderReviewItems(filter) {
+      const allBtn = document.getElementById('rev-tab-all');
+      const wrongBtn = document.getElementById('rev-tab-wrong');
+      if (filter === 'all') {
+        allBtn.className = 'px-3.5 py-1.5 rounded-lg font-bold text-xs bg-emerald-500 text-slate-950';
+        wrongBtn.className = 'px-3.5 py-1.5 rounded-lg font-semibold text-xs bg-slate-800 text-slate-300 hover:bg-rose-950/60';
+      } else {
+        wrongBtn.className = 'px-3.5 py-1.5 rounded-lg font-bold text-xs bg-rose-500 text-white';
+        allBtn.className = 'px-3.5 py-1.5 rounded-lg font-semibold text-xs bg-slate-800 text-slate-300 hover:bg-slate-700';
+      }
+
+      const listEl = document.getElementById('review-list');
+      const rows = filter === 'wrong' ? answeredHistory.filter(h => !h.isCorrect) : answeredHistory;
+
+      if (rows.length === 0) {
+        listEl.innerHTML = `<div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 font-semibold text-sm text-center">Tuyệt vời! Bạn không làm sai câu nào.</div>`;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      listEl.innerHTML = rows.map(h => {
+        const borderClass = h.isCorrect
+          ? 'border-emerald-500/30 bg-slate-900/70'
+          : 'border-rose-500/35 bg-rose-950/20';
+        const statusBadge = h.isCorrect
+          ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-mono-code font-bold">Đúng ✓</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[11px] font-mono-code font-bold">Sai ✕</span>`;
+        return `
+          <div class="p-4 rounded-xl border ${borderClass}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-mono-code font-semibold text-xs uppercase text-slate-400">${h.item.unit === 'unit4' ? 'Unit 4' : 'Unit 5'} • ${h.item.typeLabel}</span>
+              ${statusBadge}
+            </div>
+            <div class="font-bold text-slate-100 text-sm sm:text-base mb-2">${h.item.q}</div>
+            <div class="text-xs sm:text-sm space-y-1">
+              ${!h.isCorrect ? `<div class="text-rose-400">Bạn chọn: <strong>${letters[h.chosenIdx]}. ${h.item.opts[h.chosenIdx]}</strong></div>` : ''}
+              <div class="text-emerald-400">Đáp án đúng: <strong>${letters[h.item.ans]}. ${h.item.opts[h.item.ans]}</strong></div>
+              <div class="text-slate-300 pt-1 border-t border-slate-800/80 mt-1.5"><span class="text-amber-300 font-semibold">Giải thích:</span> ${h.item.exp}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       8. ĐIỀU HƯỚNG & HỘP THOẠI THOÁT
+       ========================================================================= */
+    function handleHomeClick() {
+      const inQuiz = !document.getElementById('screen-quiz').classList.contains('hidden');
+      if (inQuiz) openExitModal();
+      else goHome();
+    }
+
+    function goHome() {
+      playSound('click');
+      showScreen('home');
+    }
+
+    function openExitModal() {
+      playSound('click');
+      document.getElementById('exit-modal').classList.remove('hidden');
+    }
+
+    function closeExitModal() {
+      playSound('click');
+      document.getElementById('exit-modal').classList.add('hidden');
+    }
+
+    function confirmExitToHome() {
+      document.getElementById('exit-modal').classList.add('hidden');
+      goHome();
+    }
+
+    /* =========================================================================
+       9. PHÍM TẮT BÀN PHÍM (A/B/C/D hoặc 1/2/3/4, Enter/Space)
+       ========================================================================= */
+    document.addEventListener('keydown', (e) => {
+      const inQuiz = !document.getElementById('screen-quiz').classList.contains('hidden');
+      if (!inQuiz) return;
+
+      const key = e.key.toLowerCase();
+      if (!isAnswered) {
+        const map = { 'a': 0, '1': 0, 'b': 1, '2': 1, 'c': 2, '3': 2, 'd': 3, '4': 3 };
+        if (key in map) {
+          selectAnswer(map[key]);
+        }
+      } else if (key === 'enter' || key === ' ') {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    /* =========================================================================
+       10. HIỆU ỨNG PHÁO GIẤY CHÚC MỪNG
+       ========================================================================= */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti(count = 35) {
+      const colors = ['#10b981', '#38bdf8', '#fbbf24', '#818cf8', '#f43f5e'];
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -15 - Math.random() * 60,
+          w: 7 + Math.random() * 6,
+          h: 5 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 5,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.07;
+        p.rot += p.vRot;
+        if (p.y > confettiCanvas.height * 0.75) p.alpha -= 0.025;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      confettiPieces = confettiPieces.filter(p => p.alpha > 0 && p.y < confettiCanvas.height + 30);
+      if (confettiPieces.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    window.onload = function () {
+      resizeConfetti();
+      window.addEventListener('resize', resizeConfetti);
+      applyFontLevel();
+      updateLiveCount();
+    };
+  </script>
+
+  <!-- Gửi thông tin thiết bị về Google Apps Script -->
+  <script>
+    (function () {
+      const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxvNab7f9PCPOqTRo2eZS7St-kn3BkdsW62mRXbBIkvcvqkACWatDvsA3KdcZW8cV-DEw/exec";
+
+      function detectDevice() {
+        const ua = navigator.userAgent || "";
+        const touchPoints = navigator.maxTouchPoints || 0;
+        const isMobileUA = /Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua);
+        const isTabletUA = /iPad|Tablet|PlayBook/i.test(ua);
+
+        let deviceType = "Máy tính";
+        if (isTabletUA || (touchPoints > 1 && Math.min(screen.width, screen.height) >= 768 && !isMobileUA)) {
+          deviceType = "Máy tính bảng";
+        } else if (isMobileUA || (touchPoints > 0 && window.innerWidth <= 768)) {
+          deviceType = "Điện thoại";
+        }
+
+        let osHint = "Khác";
+        if (/iPhone|iPad|iPod/i.test(ua)) osHint = "iOS / iPadOS";
+        else if (/Android/i.test(ua)) osHint = "Android";
+        else if (/Windows/i.test(ua)) osHint = "Windows";
+        else if (/Mac OS X/i.test(ua)) osHint = "macOS";
+        else if (/Linux/i.test(ua)) osHint = "Linux";
+
+        return {
+          visitedAt: new Date().toLocaleString("vi-VN"),
+          deviceType,
+          osHint,
+          screenInfo: `${screen.width}x${screen.height} (view: ${window.innerWidth}x${window.innerHeight})`,
+          touchPoints,
+          language: navigator.language || "",
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+          userAgent: ua
+        };
+      }
+
+      const info = detectDevice();
+      if (!ENDPOINT_URL || ENDPOINT_URL === "YOUR_WEB_APP_URL") return;
+
+      fetch(ENDPOINT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(info),
+        keepalive: true
+      }).catch(() => {});
+    })();
+  </script>
+</body>
+</html>
